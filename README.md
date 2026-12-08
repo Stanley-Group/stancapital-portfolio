@@ -1,6 +1,6 @@
 # StanCapital-TEST｜StanQuant 專案沿革與交易前風控
 
-[研究結果與程式](research.html)　[歷史實作線索與驗證方法](EVIDENCE.md)
+[互動展示](index.html)　[研究與行情重播結果](research.html)　[沿革與驗證方法](EVIDENCE.md)
 
 鄭至翔 · 金融科技與流程設計作品集
 
@@ -27,6 +27,29 @@
 | 操作紀錄保存原因 | 事後能否查到當時價格、試算金額和決定依據？ |
 
 設計參考 StanCapital-App 第一版的資料供應層、行情重播、權限與稽核概念。早期專案的正式回測、紙上交易與多市場框架有各自的開發階段；本作品只展示虛構商品行情及模擬意向的交易前檢查。金額單位及限制是示範用的固定設定，沒有實際成交、投資績效或券商連線。AI 協作實作此互動頁。
+
+## 程式架構與重現方式
+
+| 路徑 | 資料如何流動 | 可檢查的輸出 |
+| --- | --- | --- |
+| [行情重播](replay.py) | 逐筆讀取[合成行情](sample_quotes.csv)，保留到達順序，依商品核對序號與時間 | [重播結果](replay-results.json)中有 6 筆行情、1 次斷號和 2 筆亂序 |
+| [策略分析](research.py) | 驗證[合成日線](sample_prices.csv)，用 SQLite 產生訊號，再計算淨值、費用與對照基準 | [逐期帳](research-results.json)含暖身期以外的 13 期及 3 種費率 |
+| [交易前檢查](demo.js) | 研究員送審，風控角色在審核時以當前價格重新試算 | [互動頁](index.html)可重現 1,030 核准、1,200 超額兩種結果 |
+
+使用 Python 3.9 以上。Python 範例與測試皆使用標準函式庫。
+
+```sh
+python3 replay.py
+python3 replay.py --sequence-contract increasing
+python3 research.py
+python3 -m unittest -v test_research test_replay
+```
+
+行情重播改編自 StanCapital-App 第一版 `SequenceQualityTracker` 與重播事件的做法。行情重播、日線回測、交易前檢查各有自己的合成資料和輸出，分別驗證資料品質、分析計算與審核流程。
+
+## English summary
+
+An AI-assisted portfolio edition of StanCapital using synthetic market data. The Python replay module flags gaps and out-of-order quotes. A separate SQL research workflow produces a reproducible backtest ledger with a benchmark and transaction-cost sensitivity. The browser demo illustrates a pre-trade review using updated prices.
 
 ## 放到 GitHub Pages
 

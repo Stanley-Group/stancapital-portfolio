@@ -1,0 +1,68 @@
+{
+  "fixture": "sample_quotes.csv",
+  "sequence_contract": "contiguous",
+  "records": [
+    {
+      "instrument": "DEMO-A",
+      "sequence": 1,
+      "timestamp": "2026-01-05T01:00:00+00:00",
+      "price": "100.00",
+      "flags": [
+        "replayed"
+      ]
+    },
+    {
+      "instrument": "DEMO-B",
+      "sequence": 10,
+      "timestamp": "2026-01-05T01:00:02+00:00",
+      "price": "51.00",
+      "flags": [
+        "replayed"
+      ]
+    },
+    {
+      "instrument": "DEMO-A",
+      "sequence": 3,
+      "timestamp": "2026-01-05T01:00:04+00:00",
+      "price": "101.00",
+      "flags": [
+        "gap_detected",
+        "replayed"
+      ]
+    },
+    {
+      "instrument": "DEMO-A",
+      "sequence": 2,
+      "timestamp": "2026-01-05T01:00:03+00:00",
+      "price": "99.00",
+      "flags": [
+        "out_of_order",
+        "replayed"
+      ]
+    },
+    {
+      "instrument": "DEMO-B",
+      "sequence": 11,
+      "timestamp": "2026-01-05T01:00:01+00:00",
+      "price": "51.25",
+      "flags": [
+        "out_of_order",
+        "replayed"
+      ]
+    },
+    {
+      "instrument": "DEMO-A",
+      "sequence": 4,
+      "timestamp": "2026-01-05T01:00:06+00:00",
+      "price": "102.00",
+      "flags": [
+        "replayed"
+      ]
+    }
+  ],
+  "summary": {
+    "quotes": 6,
+    "gap_events": 1,
+    "out_of_order_events": 2
+  }
+}
