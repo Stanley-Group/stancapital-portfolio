@@ -10,12 +10,41 @@
 </head>
 <body>
   <header class="masthead"><div class="shell masthead-inner">
-    <span class="author">Stanley Cheng <span>鄭至翔</span></span><a href="#demo">開始體驗 ↓</a>
+    <span class="author">Stanley Cheng <span>鄭至翔</span></span><nav aria-label="本頁導覽"><a href="#archive">專案沿革</a><a href="#demo">開始體驗 ↓</a></nav>
   </div></header>
   <main>
     <section class="hero shell" aria-labelledby="title">
       <div><p class="scope">StanCapital-TEST · 金融科技作品集</p><h1 id="title">送出之前，<br><strong>先把關</strong>。</h1></div>
       <div class="hero-copy"><p>同一筆模擬交易意向，行情變動後還能通過風控嗎？重播三筆行情，查看審核結果的依據。</p><p class="muted">設計參考 StanCapital-App 第一版的行情資料與下游風控分離。</p></div>
+    </section>
+    <section class="archive shell" id="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">StanQuant 專案沿革</h2>
+      <p class="archive-intro">從台股研究、跨市場原型走到行情與治理基礎。各階段整理自封存說明與檔案，方便對照設計和當時的實作進度。</p>
+      <div class="archive-stages">
+        <details open>
+          <summary><span>早期研究</span> 台股因子、試算表與風控設計</summary>
+          <p><strong>量化交易分析、量化交易實戰、quantitative_trading</strong> 涵蓋台股基本面、技術面、籌碼、投組、報表與回測練習，也留下研究和正式使用的風險分界。</p>
+        </details>
+        <details>
+          <summary><span>五代主線</span> 從資料介面到雙核心架構</summary>
+          <ol>
+            <li><strong>StanQuant</strong>：事件驅動、多來源行情與市場監控原型。</li>
+            <li><strong>StanQuant_Pro</strong>：後端、語言橋接、前端的分層和策略研究。</li>
+            <li><strong>StanQuant_V3.0</strong>：跨市場分析、評分及儀表板。</li>
+            <li><strong>Projects</strong>：因子、參考策略、回測及執行模型。</li>
+            <li><strong>StanQuant-Platform</strong>：低頻與高頻架構整合，原文件仍記錄開發中。</li>
+          </ol>
+        </details>
+        <details>
+          <summary><span>模組分工</span> 第五代八個平行分支</summary>
+          <p>資料（data）、策略（strategy）、執行（exec）、Rust 橋接（rust）、C++ 低延遲（cpp）、前端（frontend）、AI 代理（ai）、治理安全（sec）。這些分支使用共用骨架，分工摘要來自平台 README。</p>
+        </details>
+        <details>
+          <summary><span>治理與行情</span> StanCapital-App 第一版</summary>
+          <p>原版記錄了權限、稽核與本機行情供應層的進度。封存工作分支還包含 S11 行情介面、S12 執行場域，以及 S11 後的文件整理。下方互動案例用合成行情示範交易前風控。</p>
+        </details>
+      </div>
+      <p class="archive-link"><a href="ARCHIVE.md">閱讀完整封存索引（Markdown）</a></p>
     </section>
     <section class="workspace" id="demo" aria-labelledby="demo-title"><div class="shell">
       <h2 id="demo-title">模擬交易意向</h2>

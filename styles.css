@@ -98,3 +98,14 @@ h1 { font-size: clamp(3.2rem, 8.2vw, 7.5rem); }
 #advance:disabled { opacity: .6; cursor: default; }
 #replay-status { margin-top: .4rem; color: var(--secondary); }
 #calculation { margin-bottom: .8rem; }
+
+.masthead nav { display: flex; flex-wrap: wrap; gap: .8rem; }
+.archive { border-top: 1px solid var(--line); padding-block: clamp(2rem, 5vw, 4.2rem); }
+.archive-intro { max-width: 48rem; margin-bottom: 1.1rem; }
+.archive-stages { border-top: 1px solid var(--line); }
+.archive-stages details { border-bottom: 1px solid var(--line); padding: .7rem 0; }
+.archive-stages summary { cursor: pointer; font-weight: 700; }
+.archive-stages summary span { margin-inline: .45rem; color: var(--accent); }
+.archive-stages p, .archive-stages ol { margin-block: .7rem .25rem; }
+.archive-stages p { padding-inline-start: 1.4rem; }
+.archive-link { margin-top: .88rem; }
