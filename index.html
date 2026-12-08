@@ -3,91 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StanCapital-TEST 金融科技作品集，展示合成行情重播與交易前風控。">
-  <title>StanCapital-TEST｜交易前風控案例</title>
+  <meta name="description" content="StanCapital 交易模擬台。用合成行情重播一筆委託的送審、風控與模擬成交。">
+  <title>StanCapital｜交易模擬台</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="simulation.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
 <body>
-  <header class="masthead"><div class="shell masthead-inner">
-    <span class="author">Stanley Cheng <span>鄭至翔</span></span><nav aria-label="本頁導覽"><a href="research.html">研究結果與程式</a> <a href="#archive">專案沿革</a><a href="#demo">開始體驗 ↓</a></nav>
-  </div></header>
-  <main>
-    <section class="hero shell" aria-labelledby="title">
-      <div><p class="scope">StanCapital-TEST · 金融科技作品集</p><h1 id="title">送出之前，<br><strong>先把關</strong>。</h1></div>
-      <div class="hero-copy"><p>同一筆模擬交易意向，行情變動後還能通過風控嗎？重播三筆行情，查看審核結果的依據。</p><p class="muted">設計參考 StanCapital-App 第一版的行情資料與下游風控分離。</p></div>
-    </section>
-    <section class="archive shell" id="archive" aria-labelledby="archive-title">
-      <h2 id="archive-title">StanQuant 專案沿革</h2>
-      <p class="archive-intro">從台股研究、跨市場原型走到行情與治理基礎。各階段整理自封存說明與檔案，方便對照設計和當時的實作進度。</p>
-      <div class="archive-stages">
-        <details open>
-          <summary><span>早期研究</span> 台股因子、試算表與風控設計</summary>
-          <p><strong>量化交易分析、量化交易實戰、quantitative_trading</strong> 涵蓋台股基本面、技術面、籌碼、投組、報表與回測練習，也留下研究和正式使用的風險分界。</p>
-        </details>
-        <details>
-          <summary><span>五代主線</span> 從資料介面到雙核心架構</summary>
-          <ol>
-            <li><strong>StanQuant</strong>：事件驅動、多來源行情與市場監控原型。</li>
-            <li><strong>StanQuant_Pro</strong>：後端、語言橋接、前端的分層和策略研究。</li>
-            <li><strong>StanQuant_V3.0</strong>：跨市場分析、評分及儀表板。</li>
-            <li><strong>Projects</strong>：因子、參考策略、回測及執行模型。</li>
-            <li><strong>StanQuant-Platform</strong>：低頻與高頻架構整合，原文件仍記錄開發中。</li>
-          </ol>
-        </details>
-        <details>
-          <summary><span>模組分工</span> 第五代八個平行分支</summary>
-          <p>資料（data）、策略（strategy）、執行（exec）、Rust 橋接（rust）、C++ 低延遲（cpp）、前端（frontend）、AI 代理（ai）、治理安全（sec）。這些分支使用共用骨架，分工摘要來自平台 README。</p>
-        </details>
-        <details>
-          <summary><span>治理與行情</span> StanCapital-App 第一版</summary>
-          <p>原版記錄了權限、稽核與本機行情供應層的進度。封存工作分支還包含 S11 行情介面、S12 執行場域，以及 S11 後的文件整理。下方互動案例用合成行情示範交易前風控。</p>
-        </details>
-      </div>
-      <p class="archive-link"><a href="https://github.com/Stanley-Group/stancapital-portfolio/blob/main/ARCHIVE.md">在 GitHub 閱讀完整封存索引</a></p>
-    </section>
-    <section class="workspace" id="demo" aria-labelledby="demo-title"><div class="shell">
-      <h2 id="demo-title">模擬交易意向</h2>
-      <noscript><p>開啟 JavaScript 後即可操作。README 也附有完整操作說明。</p></noscript>
-      <div id="interactive" hidden>
-        <div class="case-picker" role="group" aria-label="選擇行情情境">
-          <button type="button" data-case="within" aria-pressed="true">一般變動</button>
-          <button type="button" data-case="over" aria-pressed="false">價格跳升</button>
+<header class="masthead">
+  <div class="shell masthead-inner">
+    <a class="wordmark" href="index.html">StanCapital<span>.</span></a>
+    <nav aria-label="作品集導覽">
+      <a href="#demo" aria-current="page">交易模擬</a>
+      <a href="research.html">研究與程式</a>
+      <a href="#archive">專案沿革</a>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <h1 id="title">交易模擬台</h1>
+      <p>設定一筆委託，重播行情，從送審跟到模擬成交。</p>
+    </div>
+    <p class="scope"><span></span>合成行情 · 本機模擬</p>
+  </section>
+  <section id="demo" aria-label="交易及風控操作">
+    <noscript><p>請開啟 JavaScript 操作，或前往<a href="research.html">研究與程式</a>查看結果。</p></noscript>
+    <div id="interactive" hidden>
+      <div class="scenario-bar">
+        <div class="scenario-picker" role="group" aria-label="行情情境">
+          <button type="button" data-scenario="steady" aria-pressed="true">平穩行情</button>
+          <button type="button" data-scenario="spike" aria-pressed="false">價格跳升</button>
+          <button type="button" data-scenario="limit" aria-pressed="false">回落觸價</button>
         </div>
-        <div class="case-grid">
-          <section class="scenario" aria-labelledby="replay-title">
-            <h3 id="replay-title">行情重播</h3>
+        <button id="reset" type="button" class="text-button">重置情境</button>
+      </div>
+      <div class="workspace">
+        <section class="panel market" aria-labelledby="market-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="market-title">DEMO-X</h2>
+              <p class="muted">合成商品 · 模擬幣值</p>
+            </div>
+            <div class="quote-clock"><span id="market-time"></span><small id="replay-status"></small></div>
+          </div>
+          <div class="quote-grid">
+            <div class="current-price"><span>中間價</span><strong id="market-price"></strong></div>
+            <div><span>買一</span><strong id="market-bid"></strong></div>
+            <div><span>賣一</span><strong id="market-ask"></strong></div>
+          </div>
+          <figure class="chart">
+            <canvas id="market-chart" width="680" height="255" role="img" aria-describedby="chart-summary"></canvas>
+            <figcaption id="chart-summary"></figcaption>
+          </figure>
+          <div class="market-controls">
+            <button id="advance" class="primary-button" type="button">下一筆行情 <span aria-hidden="true">→</span></button>
             <p id="scenario-description"></p>
-            <table>
-              <caption>合成商品 DEMO-X</caption>
-              <thead><tr><th scope="col">時間</th><th scope="col">單位價格</th></tr></thead>
-              <tbody id="quotes"></tbody>
-            </table>
-            <div class="actions"><button type="button" id="advance">播放下一筆</button></div>
-            <p id="replay-status" aria-live="polite"></p>
-          </section>
-          <section class="operation" aria-labelledby="operation-title">
-            <div class="operation-header"><h3 id="operation-title">交易前檢查</h3><span id="state-label"></span></div>
-            <p>模擬送審數量 10 單位，名目金額上限 1,100。主管核准時會用最新一筆已播放的價格重新計算。</p>
-            <p id="calculation" class="case-fact"></p>
-            <label class="role-label" for="role">操作角色</label>
-            <select id="role"><option value="researcher">交易研究員</option><option value="reviewer">風控審核人</option></select>
-            <div class="actions">
-              <button type="button" data-action="submit">送審</button>
-              <button type="button" data-action="approve">核准模擬意向</button>
-              <button type="button" data-action="return">退回</button>
+          </div>
+        </section>
+        <section class="panel order" aria-labelledby="ticket-title">
+          <div class="panel-head">
+            <h2 id="ticket-title">委託單</h2><span id="state-label" role="status"></span>
+          </div>
+          <form id="ticket-form">
+            <label for="role">目前角色</label>
+            <select id="role"><option value="researcher">交易員</option><option value="reviewer">風控審核人</option></select>
+            <fieldset id="ticket-fields">
+              <div class="fields">
+                <div><label for="side">方向</label><select id="side"><option value="buy">買入</option><option value="sell">賣出</option></select></div>
+                <div><label for="quantity">數量</label><input id="quantity" type="number" min="1" max="100" step="1" value="10"></div>
+                <div><label for="order-type">委託類型</label><select id="order-type"><option value="market">市價</option><option value="limit">限價</option></select></div>
+                <div id="limit-field" hidden><label for="limit-price">限價</label><input id="limit-price" type="number" min="0.01" max="10000" step="0.01" value="99.00"></div>
+              </div>
+            </fieldset>
+            <div class="risk-block">
+              <div><span>最新名目金額</span><strong id="calculation"></strong></div>
+              <div><span>風控上限</span><strong id="risk-limit"></strong></div>
+            </div>
+            <div class="ticket-actions">
+              <button class="primary-button" id="submit" type="submit">送審</button>
+              <button class="primary-button" id="review" type="button" hidden>核准</button>
+              <button class="secondary-button" id="return" type="button" hidden>退回</button>
+              <button class="secondary-button" id="cancel" type="button" hidden>取消委託</button>
             </div>
             <p id="feedback" role="status" aria-atomic="true"></p>
-          </section>
-          <section class="audit" aria-labelledby="audit-title">
-            <div class="operation-header"><h3 id="audit-title">稽核紀錄</h3><button class="reset" type="button" id="reset">重置案例</button></div>
-            <p id="empty-log">送審與審核紀錄會留下操作角色、價格與結果。</p>
-            <ol id="audit-log"></ol>
-          </section>
-        </div>
+          </form>
+        </section>
+        <section class="panel activity" aria-labelledby="audit-title">
+          <div class="panel-head">
+            <h2 id="audit-title">委託紀錄</h2>
+            <span class="muted">送審、審核與成交皆保留行情快照</span>
+          </div>
+          <div id="fill-summary" class="fill-summary" hidden>
+            <div><span>模擬成交</span><strong id="fill-price"></strong></div>
+            <div><span>單次模擬費用</span><strong id="fill-fee"></strong></div>
+            <div><span>未實現損益（扣費）</span><strong id="pnl"></strong></div>
+          </div>
+          <p id="empty-log" class="muted">送審後會在此顯示時間、角色、金額與結果。</p>
+          <div class="table-area">
+            <table id="audit-table" hidden>
+              <thead><tr><th scope="col">行情時間</th><th scope="col">操作</th><th scope="col">估算價格</th><th scope="col">名目金額</th><th scope="col">結果</th></tr></thead>
+              <tbody id="audit-log"></tbody>
+            </table>
+          </div>
+        </section>
       </div>
-    </div></section>
-  </main>
-  <footer class="shell">所有價格皆為合成值。模擬結果只在本頁顯示。前端示範由 AI 協作實作。</footer>
+    </div>
+  </section>
+  <section class="archive" id="archive" aria-labelledby="archive-title">
+    <div>
+      <h2 id="archive-title">StanQuant 專案沿革</h2>
+      <p>從台股因子研究、跨市場原型，到 StanCapital 第一版的行情供應介面與稽核設計。</p>
+    </div>
+    <a href="https://github.com/Stanley-Group/stancapital-portfolio/blob/main/ARCHIVE.md">閱讀封存索引 ↗</a>
+  </section>
+</main>
+<footer class="shell"><span>Stanley Cheng 鄭至翔</span><span>互動介面與合成案例由 AI 協作整理</span></footer>
 </body>
 </html>
