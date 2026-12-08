@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StanCapital-TEST 金融科技作品集，展示合成行情重播與交易前風控。">
+  <title>StanCapital-TEST｜交易前風控案例</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><div class="shell masthead-inner">
+    <span class="author">Stanley Cheng <span>鄭至翔</span></span><a href="#demo">開始體驗 ↓</a>
+  </div></header>
+  <main>
+    <section class="hero shell" aria-labelledby="title">
+      <div><p class="scope">StanCapital-TEST · 金融科技作品集</p><h1 id="title">送出之前，<br><strong>先把關</strong>。</h1></div>
+      <div class="hero-copy"><p>同一筆模擬交易意向，行情變動後還能通過風控嗎？重播三筆行情，查看審核結果的依據。</p><p class="muted">設計參考 StanCapital-App 第一版的行情資料與下游風控分離。</p></div>
+    </section>
+    <section class="workspace" id="demo" aria-labelledby="demo-title"><div class="shell">
+      <h2 id="demo-title">模擬交易意向</h2>
+      <noscript><p>開啟 JavaScript 後即可操作。README 也附有完整操作說明。</p></noscript>
+      <div id="interactive" hidden>
+        <div class="case-picker" role="group" aria-label="選擇行情情境">
+          <button type="button" data-case="within" aria-pressed="true">一般變動</button>
+          <button type="button" data-case="over" aria-pressed="false">價格跳升</button>
+        </div>
+        <div class="case-grid">
+          <section class="scenario" aria-labelledby="replay-title">
+            <h3 id="replay-title">行情重播</h3>
+            <p id="scenario-description"></p>
+            <table>
+              <caption>合成商品 DEMO-X</caption>
+              <thead><tr><th scope="col">時間</th><th scope="col">單位價格</th></tr></thead>
+              <tbody id="quotes"></tbody>
+            </table>
+            <div class="actions"><button type="button" id="advance">播放下一筆</button></div>
+            <p id="replay-status" aria-live="polite"></p>
+          </section>
+          <section class="operation" aria-labelledby="operation-title">
+            <div class="operation-header"><h3 id="operation-title">交易前檢查</h3><span id="state-label"></span></div>
+            <p>模擬送審數量 10 單位，名目金額上限 1,100。主管核准時會用最新一筆已播放的價格重新計算。</p>
+            <p id="calculation" class="case-fact"></p>
+            <label class="role-label" for="role">操作角色</label>
+            <select id="role"><option value="researcher">交易研究員</option><option value="reviewer">風控審核人</option></select>
+            <div class="actions">
+              <button type="button" data-action="submit">送審</button>
+              <button type="button" data-action="approve">核准模擬意向</button>
+              <button type="button" data-action="return">退回</button>
+            </div>
+            <p id="feedback" role="status" aria-atomic="true"></p>
+          </section>
+          <section class="audit" aria-labelledby="audit-title">
+            <div class="operation-header"><h3 id="audit-title">稽核紀錄</h3><button class="reset" type="button" id="reset">重置案例</button></div>
+            <p id="empty-log">送審與審核紀錄會留下操作角色、價格與結果。</p>
+            <ol id="audit-log"></ol>
+          </section>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer class="shell">所有價格皆為合成值。模擬結果只在本頁顯示。前端示範由 AI 協作實作。</footer>
+</body>
+</html>
