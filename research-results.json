@@ -1,0 +1,177 @@
+{
+  "synthetic_example": true,
+  "input_rows": 16,
+  "warmup_rows": 3,
+  "fee_bps_per_leg": 10,
+  "strategy": {
+    "sessions": 13,
+    "long_sessions": 6,
+    "total_return": 0.03707768256153088,
+    "max_drawdown": 0.02100854285714282,
+    "ledger": [
+      {
+        "date": "2026-01-08",
+        "open": 104.0,
+        "close": 106.0,
+        "previous_close": 104.0,
+        "previous_three_close_mean": 102.66666666666667,
+        "position": 1,
+        "gross_return": 0.019230769230769162,
+        "net_return": 0.017193326923076846,
+        "equity": 1.0171933269230768
+      },
+      {
+        "date": "2026-01-09",
+        "open": 106.0,
+        "close": 104.0,
+        "previous_close": 106.0,
+        "previous_three_close_mean": 104.33333333333333,
+        "position": 1,
+        "gross_return": -0.018867924528301883,
+        "net_return": -0.02082920754716977,
+        "equity": 0.9960059960009999
+      },
+      {
+        "date": "2026-01-12",
+        "open": 103.0,
+        "close": 100.0,
+        "previous_close": 104.0,
+        "previous_three_close_mean": 104.66666666666667,
+        "position": 0,
+        "gross_return": 0.0,
+        "net_return": 0.0,
+        "equity": 0.9960059960009999
+      },
+      {
+        "date": "2026-01-13",
+        "open": 99.0,
+        "close": 97.0,
+        "previous_close": 100.0,
+        "previous_three_close_mean": 103.33333333333333,
+        "position": 0,
+        "gross_return": 0.0,
+        "net_return": 0.0,
+        "equity": 0.9960059960009999
+      },
+      {
+        "date": "2026-01-14",
+        "open": 96.0,
+        "close": 98.0,
+        "previous_close": 97.0,
+        "previous_three_close_mean": 100.33333333333333,
+        "position": 0,
+        "gross_return": 0.0,
+        "net_return": 0.0,
+        "equity": 0.9960059960009999
+      },
+      {
+        "date": "2026-01-15",
+        "open": 99.0,
+        "close": 100.0,
+        "previous_close": 98.0,
+        "previous_three_close_mean": 98.33333333333333,
+        "position": 0,
+        "gross_return": 0.0,
+        "net_return": 0.0,
+        "equity": 0.9960059960009999
+      },
+      {
+        "date": "2026-01-16",
+        "open": 101.0,
+        "close": 103.0,
+        "previous_close": 100.0,
+        "previous_three_close_mean": 98.33333333333333,
+        "position": 1,
+        "gross_return": 0.01980198019801982,
+        "net_return": 0.017763396039603974,
+        "equity": 1.013698444965786
+      },
+      {
+        "date": "2026-01-19",
+        "open": 104.0,
+        "close": 106.0,
+        "previous_close": 103.0,
+        "previous_three_close_mean": 100.33333333333333,
+        "position": 1,
+        "gross_return": 0.019230769230769162,
+        "net_return": 0.017193326923076846,
+        "equity": 1.0311272937314975
+      },
+      {
+        "date": "2026-01-20",
+        "open": 105.0,
+        "close": 103.0,
+        "previous_close": 106.0,
+        "previous_three_close_mean": 103.0,
+        "position": 1,
+        "gross_return": -0.01904761904761909,
+        "net_return": -0.02100854285714282,
+        "equity": 1.0094648117899696
+      },
+      {
+        "date": "2026-01-21",
+        "open": 102.0,
+        "close": 101.0,
+        "previous_close": 103.0,
+        "previous_three_close_mean": 104.0,
+        "position": 0,
+        "gross_return": 0.0,
+        "net_return": 0.0,
+        "equity": 1.0094648117899696
+      },
+      {
+        "date": "2026-01-22",
+        "open": 100.0,
+        "close": 99.0,
+        "previous_close": 101.0,
+        "previous_three_close_mean": 103.33333333333333,
+        "position": 0,
+        "gross_return": 0.0,
+        "net_return": 0.0,
+        "equity": 1.0094648117899696
+      },
+      {
+        "date": "2026-01-23",
+        "open": 99.0,
+        "close": 101.0,
+        "previous_close": 99.0,
+        "previous_three_close_mean": 101.0,
+        "position": 0,
+        "gross_return": 0.0,
+        "net_return": 0.0,
+        "equity": 1.0094648117899696
+      },
+      {
+        "date": "2026-01-26",
+        "open": 102.0,
+        "close": 105.0,
+        "previous_close": 101.0,
+        "previous_three_close_mean": 100.33333333333333,
+        "position": 1,
+        "gross_return": 0.02941176470588225,
+        "net_return": 0.0273539705882353,
+        "equity": 1.0370776825615309
+      }
+    ]
+  },
+  "same_window_benchmark": {
+    "sessions": 13,
+    "long_sessions": 13,
+    "total_return": 0.0032049411016055185,
+    "max_drawdown": 0.07227402080974055
+  },
+  "sensitivity": [
+    {
+      "fee_bps_per_leg": 0,
+      "total_return": 0.049603885727938835
+    },
+    {
+      "fee_bps_per_leg": 10,
+      "total_return": 0.03707768256153088
+    },
+    {
+      "fee_bps_per_leg": 30,
+      "total_return": 0.012435417785344738
+    }
+  ]
+}
